@@ -7,10 +7,10 @@ export function Products ({ products }) {
       <ul>
         {products.slice(0, 10).map(product => (
           <li key={product.id}>
-            <img
-              src={product.thumbnail}
+            {/* <img
+              src={product.image}
               alt={product.title}
-            />
+            /> */}
             <div>
               <strong>{product.title}</strong> - ${product.price}
             </div>
