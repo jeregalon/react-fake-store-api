@@ -1,5 +1,5 @@
 import { useContext, useState } from "react"
-import { FiltersContext } from "../context/Filters"
+import { FiltersContext } from "../context/FiltersContext"
 
 export async function getProductsFromApi({ url }) {
   const res = await fetch(url)
@@ -26,6 +26,19 @@ export default function useProducts () {
     setProducts(newProducts)
   }
 
+   const filterProducts = (products) => {
+    if (!products) return
+    return products.filter(product => {
+      return (
+        product.price >= filters.minPrice &&
+        (
+          filters.category === 'all' ||
+          product.category === filters.category
+        )
+      )
+    })
+  }
+
   const changeMinPrice = ({ newMinPrice }) => {
     setFilters(prevState => ({
       ...prevState,
@@ -40,5 +53,5 @@ export default function useProducts () {
     }))
   }
 
-  return { products, getProducts, filters, changeMinPrice, changeCategory }
+  return { products, getProducts, filterProducts, filters, changeMinPrice, changeCategory }
 }

@@ -1,8 +1,10 @@
 import { useState, useId } from 'react'
 import './Filters.css'
+import useProducts from '../hooks/useProducts'
 
-export function Filters ({ changeMinPrice, changeCategory }) {
+export function Filters () {
   const [minPrice, setMinPrice] = useState(0)
+  const { changeCategory, changeMinPrice } = useProducts()
   const minPriceFilterId = useId() 
   const categoryFilterId = useId() 
 
