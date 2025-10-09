@@ -10,7 +10,7 @@ export async function getProductsFromApi({ url }) {
     price: product.price,
     description: product.description,
     category: product.category,
-    // image: product.image,
+    image: product.image,
     rating: product.rating
   }))
 }

@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Products } from './components/Products'
 import { Header } from './components/Header'
 import useProducts from './hooks/useProducts'
+import { Cart } from './components/Cart'
+import { CartProvider } from './context/CartContext'
 
 function App() {
   const FAKE_STORE_LINK = 'https://fakestoreapi.com/products'
@@ -12,8 +14,9 @@ function App() {
   const filteredProducts = filterProducts(products)
 
   return (
-    <>
+    <CartProvider>
       <Header />
+      <Cart />
       {products ? (
         <Products 
           products={filteredProducts}
@@ -21,7 +24,7 @@ function App() {
       ) : (
         <p>Cargando...</p>
       )}
-    </>
+    </CartProvider>
     
   )
 }
