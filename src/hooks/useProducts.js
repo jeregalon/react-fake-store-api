@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useContext, useState } from "react"
+import { FiltersContext } from "../context/Filters"
 
 export async function getProductsFromApi({ url }) {
   const res = await fetch(url)
@@ -16,10 +17,9 @@ export async function getProductsFromApi({ url }) {
 
 export default function useProducts () {
   const [products, setProducts] = useState()
-  const [filters, setFilters] = useState({
-    category: 'all',
-    minPrice: 60
-  })
+  
+  // 3- Consumir el contexto
+  const { filters, setFilters } = useContext(FiltersContext)
 
   const getProducts = async ({ url }) => {
     const newProducts = await getProductsFromApi({ url })

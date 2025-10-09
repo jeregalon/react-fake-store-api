@@ -7,7 +7,6 @@ function App() {
   const FAKE_STORE_LINK = 'https://fakestoreapi.com/products'
   const { products, getProducts, filters, changeMinPrice, changeCategory } = useProducts()
   
-
   useEffect(() => { getProducts({ url: FAKE_STORE_LINK }) }, [])
   
   const filterProducts = (products) => {
