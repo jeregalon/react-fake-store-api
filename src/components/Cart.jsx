@@ -1,9 +1,13 @@
 import { useId } from "react";
 import { CartIcon, ClearCartIcon, RemoveFromCartIcon } from "./Icons";
+import { useContext } from "react"
+import { CartContext } from "../context/CartContext"
 import "./Cart.css"
 
 export function Cart () {
   const cartCheckboxId = useId()
+  const { cart, addToCart, clearCart } = useContext(CartContext)
+
   return (
     <>
       <label className="cart-button" htmlFor={cartCheckboxId}> 
@@ -12,24 +16,28 @@ export function Cart () {
       <input id={cartCheckboxId} type="checkbox" hidden />
       <aside className="cart">
         <ul>
-          <li>
-            {/* <img 
-              src={}
-              alt={}
-            /> */}
-            <div>
-              <strong>product</strong> - $price
-            </div>
-            <footer>
-              <small>
-                Qty: 1
-              </small>
-              <button>+</button>
-            </footer>
-          </li>
+          {
+            cart.map((product, index) => (
+              <li key={index}>
+                <img 
+                  src={product.image}
+                  alt={product.title}
+                />
+                <div>
+                  <strong>{product.title}</strong> - ${product.price}
+                </div>
+                <footer>
+                  <small>
+                    Qty: {product.quantity}
+                  </small>
+                  <button onClick={() => addToCart(product)}>+</button>
+                </footer>
+              </li>
+            ))
+          }
         </ul>
 
-        <button>
+        <button onClick={() => clearCart()}>
           <ClearCartIcon />
         </button>
       </aside>
