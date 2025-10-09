@@ -1,16 +1,14 @@
-import { useState, useId } from 'react'
+import { useId } from 'react'
 import './Filters.css'
 import useProducts from '../hooks/useProducts'
 
 export function Filters () {
-  const [minPrice, setMinPrice] = useState(0)
-  const { changeCategory, changeMinPrice } = useProducts()
+  const { filters, changeCategory, changeMinPrice } = useProducts()
   const minPriceFilterId = useId() 
   const categoryFilterId = useId() 
 
   const handleChangeMinPrice = (event) => {
     const newMinPrice = event.target.value
-    setMinPrice(newMinPrice)
     changeMinPrice({ newMinPrice })
   }
 
@@ -29,8 +27,9 @@ export function Filters () {
           min='0'
           max='1000'
           onChange={handleChangeMinPrice}
+          value={filters.minPrice}
         />
-        <span>${minPrice}</span>
+        <span>${filters.minPrice}</span>
       </div>
       <div>
         <label htmlFor={categoryFilterId}>Categoría</label>
