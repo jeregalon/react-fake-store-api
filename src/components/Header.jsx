@@ -1,10 +1,13 @@
 import { Filters } from './Filters'
 
-export function Header () {
+export function Header ({ changeMinPrice, changeCategory }) {
   return (
     <header>
       <h1>React Shop</h1>
-      <Filters />
+      <Filters 
+        changeMinPrice={changeMinPrice}
+        changeCategory={changeCategory}
+      />
     </header>
   )
 }

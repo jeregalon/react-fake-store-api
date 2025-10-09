@@ -1,12 +1,18 @@
 import { useState } from 'react'
 import './Filters.css'
 
-export function Filters () {
-  const [minPrice, setMinPrice] = useState(0)
+export function Filters ({ changeMinPrice, changeCategory }) {
+  const [minPrice, setMinPrice] = useState(60)
 
   const handleChangeMinPrice = (event) => {
     const newMinPrice = event.target.value
     setMinPrice(newMinPrice)
+    changeMinPrice({ newMinPrice })
+  }
+
+  const handleChangeCategory = (event) => {
+    const newCategory = event.target.value
+    changeCategory({ newCategory })
   }
 
   return (
@@ -24,7 +30,7 @@ export function Filters () {
       </div>
       <div>
         <label htmlFor="category">Categoría</label>
-        <select id="category">
+        <select id="category" onChange={handleChangeCategory}>
           <option value='all'>Todas</option>
           <option value={`men's clothing`}>Ropa de hombre</option>
           <option value='jewelery'>Joyería</option>

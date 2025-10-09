@@ -16,11 +16,29 @@ export async function getProductsFromApi({ url }) {
 
 export default function useProducts () {
   const [products, setProducts] = useState()
+  const [filters, setFilters] = useState({
+    category: 'all',
+    minPrice: 60
+  })
 
   const getProducts = async ({ url }) => {
     const newProducts = await getProductsFromApi({ url })
     setProducts(newProducts)
   }
 
-  return { products, getProducts }
+  const changeMinPrice = ({ newMinPrice }) => {
+    setFilters(prevState => ({
+      ...prevState,
+      minPrice: newMinPrice
+    }))
+  }
+
+  const changeCategory = ({ newCategory }) => {
+    setFilters(prevState => ({
+      ...prevState,
+      category: newCategory
+    }))
+  }
+
+  return { products, getProducts, filters, changeMinPrice, changeCategory }
 }

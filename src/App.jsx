@@ -5,11 +5,8 @@ import useProducts from './hooks/useProducts'
 
 function App() {
   const FAKE_STORE_LINK = 'https://fakestoreapi.com/products'
-  const { products, getProducts } = useProducts()
-  const [filters, setFilters] = useState({
-    category: 'all',
-    minPrice: 60
-  })
+  const { products, getProducts, filters, changeMinPrice, changeCategory } = useProducts()
+  
 
   useEffect(() => { getProducts({ url: FAKE_STORE_LINK }) }, [])
   
@@ -30,7 +27,10 @@ function App() {
 
   return (
     <>
-      <Header />
+      <Header 
+        changeMinPrice={changeMinPrice}
+        changeCategory={changeCategory}
+      />
       {products ? (
         <Products 
           products={filteredProducts}
