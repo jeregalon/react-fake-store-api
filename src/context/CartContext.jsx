@@ -3,17 +3,7 @@ import { createContext, useState } from "react";
 export const CartContext = createContext()
 
 export function CartProvider ({ children }) {
-  const [cart, setCart] = useState([
-    // {
-    //     "id":30,
-    //     "title":"Key Holder",
-    //     "description":"Attractive DesignMetallic materialFour key hooksReliable & DurablePremium Quality",
-    //     "price":30,
-    //     "rating":4.92,
-    //     "category":"home-decoration",
-    //     "images":"https://i.dummyjson.com/data/products/30/1.jpg"
-    //  }
-    ])
+  const [cart, setCart] = useState([])
 
   const addToCart = product => {
     const productInCartIndex = cart.findIndex(item => item.id === product.id)
@@ -38,6 +28,10 @@ export function CartProvider ({ children }) {
     setCart(prevState => prevState.filter(item => item.id !== product.id))
   }
 
+  const checkProductInCart = (product) => {
+      return cart.some(item => item.id === product.id)
+  }
+
   const clearCart = () => {
     setCart([])
   }
@@ -47,6 +41,7 @@ export function CartProvider ({ children }) {
       cart,
       addToCart,
       removeFromCart,
+      checkProductInCart,
       clearCart
     }}>
       {children}

@@ -1,12 +1,10 @@
 import './Products.css'
 import { AddToCartIcon, RemoveFromCartIcon } from './Icons'
 import { useContext } from "react"
-import { useCart } from '../hooks/useCart'
 import { CartContext } from "../context/CartContext"
 
 export function Products ({ products }) {
-  const { checkProductInCart } = useCart()
-  const { addToCart, removeFromCart } = useContext(CartContext)
+  const { addToCart, removeFromCart, checkProductInCart } = useContext(CartContext)
 
   return (
     <main className='products'>
