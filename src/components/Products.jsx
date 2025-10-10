@@ -13,10 +13,10 @@ export function Products ({ products }) {
           const isProductInCart = checkProductInCart(product)
           return (
             <li key={product.id}>
-              {/* <img
+              <img
                 src={product.image}
                 alt={product.title}
-              /> */}
+              />
               <div>
                 <strong>{product.title}</strong> - ${product.price}
               </div>
